@@ -1,0 +1,47 @@
+{
+  "name": "@aiuby-ia/agents",
+  "version": "0.1.0",
+  "description": "SDK JS/TS de AI Engineering da AIUBY: avaliações de agentes por código (casos, suíte e portão de CI) e envio de spans OpenTelemetry de agentes externos.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && esbuild src/index.ts --bundle --format=esm --platform=neutral --target=es2020 --outfile=dist/index.js && tsc -p tsconfig.json --emitDeclarationOnly",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://aiuby.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aiuby-ai/sdk-agents.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aiuby-ai/sdk-agents/issues"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "@types/node": "^22.0.0"
+  }
+}
